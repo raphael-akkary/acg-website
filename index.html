@@ -39,7 +39,7 @@ nav .cta{padding:10px 18px;border-radius:999px;background:var(--gold);color:var(
     </a>
     <nav aria-label="Main">
       <a href="#khidmeh">Khidmeh</a>
-      <a href="#advisory">Cedar Advisory</a>
+      <a href="advisory.html">Cedar Advisory</a>
       <a href="#shine">Shine for a Child</a>
       <a href="#about">About</a>
       <a class="cta" href="#contact">Contact</a>
@@ -189,10 +189,10 @@ footer b{color:#F4EFE6;font-family:'Cormorant Garamond',serif;font-size:18px;let
 const cedar=c=>`<svg width="48" height="48" viewBox="0 0 100 100" aria-hidden="true" style="color:${c}"><rect x="38" y="16" width="24" height="7" rx="3.5" fill="currentColor"/><rect x="28" y="30" width="44" height="7" rx="3.5" fill="currentColor"/><rect x="18" y="44" width="64" height="7" rx="3.5" fill="currentColor"/><rect x="8" y="58" width="84" height="7" rx="3.5" fill="currentColor"/><rect x="46" y="65" width="8" height="20" rx="2" fill="currentColor"/></svg>`;
 const cos=[
  {id:'khidmeh',name:'Khidmeh',c:'var(--khid)',tag:'App · launching December 2026',text:'Khidmeh means “service”. The app connects people in Lebanon who need a job done with workers ready to do it, so customers find help fast and workers find work.',list:['For customers: find workers for the job you need done','For workers: find jobs and new customers'],more:'Coming soon'},
- {id:'advisory',name:'Cedar Advisory',c:'var(--adv)',tag:'Business and financial advisory',text:'Practical help for small businesses and young founders who want their numbers and plans in order.',list:['Business plans and pitch decks','Budgets, pricing and cash-flow models','Websites and online setup'],more:'Book a call',note:true},
+ {id:'advisory',name:'Cedar Advisory',c:'var(--adv)',tag:'Business and financial advisory',text:'Practical help for small businesses and young founders who want their numbers and plans in order.',list:['Business plans and pitch decks','Budgets, pricing and cash-flow models','Websites and online setup'],more:'See services and prices',href:'advisory.html',note:true},
  {id:'shine',name:'Shine for a Child',c:'var(--shine)',tag:'Charity · an ACG initiative',text:'Our giving side. Shine for a Child runs donation drives to bring support to children who need it.',list:['Donation drives','Run by volunteers'],more:'Find out how to help'}
 ];
-document.getElementById('cos').innerHTML=cos.map(o=>`<article class="co" id="${o.id}">${cedar(o.c)}<h3>${o.name}</h3><span class="tag" style="color:${o.c}">${o.tag}</span><p>${o.text}</p><ul>${o.list.map(l=>`<li>${l}</li>`).join('')}</ul>${o.note?'<p style="font-size:13px">Cedar Advisory does not give investment advice or recommend securities.</p>':''}<a class="more" href="#contact" style="color:${o.c}">${o.more} →</a></article>`).join('');
+document.getElementById('cos').innerHTML=cos.map(o=>`<article class="co" id="${o.id}">${cedar(o.c)}<h3>${o.name}</h3><span class="tag" style="color:${o.c}">${o.tag}</span><p>${o.text}</p><ul>${o.list.map(l=>`<li>${l}</li>`).join('')}</ul>${o.note?'<p style="font-size:13px">Cedar Advisory does not give investment advice or recommend securities.</p>':''}<a class="more" href="${o.href||'#contact'}" style="color:${o.c}">${o.more} →</a></article>`).join('');
 const b=document.getElementById('copy');
 b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('hello@akkarycedar.com');b.textContent='Copied'}catch(e){b.textContent='hello@akkarycedar.com'}setTimeout(()=>b.textContent='Copy email address',2500)});
 }
