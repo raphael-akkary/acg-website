@@ -70,8 +70,8 @@ nav .cta{padding:10px 18px;border-radius:999px;background:var(--gold);color:var(
         <svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true" style="color:var(--gold)"><rect x="38" y="16" width="24" height="7" rx="3.5" fill="currentColor"/><rect x="28" y="30" width="44" height="7" rx="3.5" fill="currentColor"/><rect x="18" y="44" width="64" height="7" rx="3.5" fill="currentColor"/><rect x="8" y="58" width="84" height="7" rx="3.5" fill="currentColor"/><rect x="46" y="65" width="8" height="20" rx="2" fill="currentColor"/></svg>
         Cedar Advisory · an Akkary Cedar Group company
       </div>
-      <h1>Get your business plan, numbers and pitch in order.</h1>
-      <p>Practical help for small businesses, shops and young founders in Lebanon and Ghana. Clear prices, quick turnaround, and a free first call.</p>
+      <h1>Get your plan, numbers and marketing in order.</h1>
+      <p>Practical business, finance and marketing help for small businesses, shops and young founders in Lebanon and Ghana. Clear prices, quick turnaround, and a free first call.</p>
       <div class="btns">
         <a class="btn gold" href="#contact">Book a free 20-minute call</a>
         <a class="btn line" href="#services">See services and prices</a>
@@ -92,6 +92,8 @@ nav .cta{padding:10px 18px;border-radius:999px;background:var(--gold);color:var(
 .svcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
 .svc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 26px;display:flex;flex-direction:column;gap:12px}
 .svc h3{font-size:28px}
+.grp{grid-column:1/-1;font-family:Inter,sans-serif;font-size:15px;font-weight:700;color:var(--blueInk);margin:16px 0 0;padding-bottom:8px;border-bottom:2px solid var(--blue)}
+.grp:first-child{margin-top:0}
 .svc p{margin:0;color:var(--soft)}
 .price{font-size:15px;color:var(--soft);margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
 .price b{display:block;font-size:30px;color:var(--blueInk);font-family:'Cormorant Garamond',serif;font-weight:700;line-height:1.1}
@@ -111,7 +113,7 @@ nav .cta{padding:10px 18px;border-radius:999px;background:var(--gold);color:var(
       <div class="deal"><h3>Starter bundle · about $350</h3><p>Business plan, pitch deck and budget model together, for less than buying them one by one.</p></div>
       <div class="deal"><h3>Launch offer · 40% off</h3><p>Our first three clients get 40% off any service, in return for honest feedback we can share with their permission.</p></div>
     </div>
-    <p class="note">Prices in US dollars. Cedar Advisory helps with business planning, numbers and presentations. We do not give investment advice or recommend stocks, funds or other securities.</p>
+    <p class="note">Prices in US dollars. Cedar Advisory helps with business planning, numbers, presentations and marketing. We do not give investment advice or recommend stocks, funds or other securities.</p>
   </div>
 </section>
 
@@ -201,13 +203,19 @@ footer a{color:#F4EFE6}
 {
 const WHATSAPP='233598889988';
 const svcs=[
- {n:'Business plan',d:'A 10–15 page plan: your market, competitors, costs and a 12-month forecast.',p:'$150–250'},
- {n:'Pitch deck',d:'10–12 clear slides for investors, banks or competitions.',p:'$100–180'},
- {n:'Budget and cash-flow model',d:'An Excel model of money in, money out and when you break even.',p:'$80–150'},
- {n:'Pricing review',d:'We check your prices against your costs and competitors and suggest changes.',p:'$50–80'},
- {n:'Business website',d:'A one-page website for your business, with hosting set up for you.',p:'$200–350',x:'+ $15–25 a month for hosting and updates'}
+ {g:'Business and finance',n:'Business plan',d:'A 10–15 page plan: your market, competitors, costs and a 12-month forecast.',p:'$150–250'},
+ {g:'Business and finance',n:'Pitch deck',d:'10–12 clear slides for investors, banks or competitions.',p:'$100–180'},
+ {g:'Business and finance',n:'Budget and cash-flow model',d:'An Excel model of money in, money out and when you break even.',p:'$80–150'},
+ {g:'Business and finance',n:'Pricing review',d:'We check your prices against your costs and competitors and suggest changes.',p:'$50–80'},
+ {g:'Marketing',n:'Marketing plan',d:'Who your customers are, where to reach them, what to post and a simple monthly budget.',p:'$80–150'},
+ {g:'Marketing',n:'Social media setup',d:'Instagram and Facebook pages set up properly: profile, bio, highlights and your first 9 posts.',p:'$80–150'},
+ {g:'Marketing',n:'Monthly social media',d:'We plan, design and post 12 posts a month and reply to simple messages.',p:'$100–200',x:'per month'},
+ {g:'Marketing',n:'Short video editing',d:'Reels and TikToks edited from your clips, with captions and music.',p:'$100–150',x:'for a pack of 8 videos'},
+ {g:'Marketing',n:'Logo and brand kit',d:'A simple logo, colours and fonts, with templates for posts and stories.',p:'$80–150'},
+ {g:'Marketing',n:'Business website',d:'A one-page website for your business, with hosting set up for you.',p:'$200–350',x:'+ $15–25 a month for hosting and updates'}
 ];
-document.getElementById('svcs').innerHTML=svcs.map(s=>`<article class="svc"><h3>${s.n}</h3><p>${s.d}</p><div class="price">Starting from<b>${s.p}</b>${s.x?`<span>${s.x}</span>`:''}</div></article>`).join('');
+const card=s=>`<article class="svc"><h3>${s.n}</h3><p>${s.d}</p><div class="price">Starting from<b>${s.p}</b>${s.x?`<span>${s.x}</span>`:''}</div></article>`;
+document.getElementById('svcs').innerHTML=['Business and finance','Marketing'].map(g=>`<h3 class="grp">${g}</h3>`+svcs.filter(s=>s.g===g).map(card).join('')).join('');
 document.getElementById('fSvc').innerHTML=svcs.map(s=>`<option>${s.n}</option>`).join('')+'<option>Starter bundle</option><option>Not sure yet</option>';
 const steps=[
  ['Get in touch','Send the form, email or message us.'],
